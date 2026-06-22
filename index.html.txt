@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cầm đồ Nhanh Hoàng Phát - Giá Cao Số 1 Cần Thơ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d32f2f; /* Đỏ đậm chuyên nghiệp */
+            --accent-color: #f57c00;  /* Cam ấm tạo điểm nhấn */
+            --dark-color: #1a1a1a;
+            --light-bg: #f8f9fa;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+        }
+
+        /* HEADER */
+        header {
+            background-color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-box h1 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        .logo-box p {
+            margin: 2px 0 0 0;
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .header-hotline {
+            text-align: right;
+        }
+
+        .hotline-title {
+            font-size: 0.8rem;
+            color: #777;
+            font-weight: 600;
+        }
+
+        .hotline-link {
+            font-size: 1.3rem;
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 700;
+            display: block;
+        }
+
+        /* HERO BANNER */
+        .hero {
+            background: linear-gradient(135deg, #d32f2f 0%, #9a0007 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin: 0 0 1rem 0;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 1rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--dark-color);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--accent-color);
+            margin: 10px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        /* GRID TÀI SẢN (Bấm vào tự động chuyển link) */
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .asset-card-link {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .asset-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            text-align: center;
+            border: 1px solid #eee;
+        }
+
+        .asset-img-wrapper {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .asset-img {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .asset-info {
+            padding: 1.5rem;
+        }
+
+        .asset-info h3 {
+            margin: 0 0 0.5rem 0;
+            font-size: 1.2rem;
+            color: var(--dark-color);
+        }
+
+        .asset-info p {
+            margin: 0;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Hiệu ứng hover cho thẻ dịch vụ */
+        .asset-card-link:hover .asset-card {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(211, 47, 47, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .asset-card-link:hover .asset-img {
+            transform: scale(1.08);
+        }
+
+        .asset-card-link:hover .asset-info h3 {
+            color: var(--primary-color);
+        }
+
+        /* KHU VỰC THÔNG TIN & TÍNH LÃI SUẤT */
+        .calculator-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #444;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            background-color: #fafafa;
+            font-family: inherit;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary-color);
+            background-color: white;
+        }
+
+        .calc-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: background 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .calc-btn:hover {
+            background-color: #b71c1c;
+        }
+
+        .btn-telegram {
+            background-color: #27ae60; /* Màu xanh lá nổi bật */
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            transition: background 0.3s;
+        }
+
+        .btn-telegram:hover {
+            background-color: #219653;
+        }
+
+        .result-box {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            background-color: #ffebee;
+            border-left: 4px solid var(--primary-color);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .result-val {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .divider {
+            height: 2px;
+            background-color: #eee;
+            margin: 2.5rem 0;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-color);
+            color: #aaa;
+            padding: 3rem 5%;
+            margin-top: 5rem;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        footer h4 {
+            color: white;
+            font-size: 1.2rem;
+            margin-top: 0;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-hotline-list a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 15px; }
+            .header-hotline { text-align: center; }
+            .calc-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-box">
+            <h1>CẦM ĐỒ HOÀNG PHÁT</h1>
+            <p>Định giá cao - Thủ tục 5 phút - Số 1 Cần Thơ</p>
+        </div>
+        <div class="header-hotline">
+            <span class="hotline-title">HOTLINE TƯ VẤN NHANH</span>
+            <a href="tel:0976308306" class="hotline-link">0976 308 306</a>
+            <a href="tel:0974651327" class="hotline-link">0974 651 327</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h2>Giải Pháp Tài Chính Cực Nhanh Tại Cần Thơ</h2>
+        <p>Nhận tiền trong 5 phút - Tài sản niêm phong an toàn tuyệt đối</p>
+    </section>
+
+    <div class="container">
+
+        <h2 class="section-title">Chọn tài sản bạn muốn gửi cầm</h2>
+        <section class="assets-grid">
+            
+            <a href="https://zalo.me/0974651327" target="_blank" class="asset-card-link">
+                <div class="asset-card">
+                    <div class="asset-img-wrapper">
+                        <div class="asset-img" style="background-image: url('https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=500&auto=format&fit=crop&q=60');"></div>
+                    </div>
+                    <div class="asset-info">
+                        <h3>Cầm Xe Máy</h3>
+                        <p>Xe ga, xe số, mô tô phân khối lớn giá cao.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://zalo.me/0974651327" target="_blank" class="asset-card-link">
+                <div class="asset-card">
+                    <div class="asset-img-wrapper">
+                        <div class="asset-img" style="background-image: url('https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=500&auto=format&fit=crop&q=60');"></div>
+                    </div>
+                    <div class="asset-info">
+                        <h3>Cầm iPhone / Apple Watch</h3>
+                        <p>Định giá nhanh theo đời máy, nhận tiền ngay.</p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://zalo.me/0974651327" target="_blank" class="asset-card-link">
+                <div class="asset-card">
+                    <div class="asset-img-wrapper">
+                        <div class="asset-img" style="background-image: url('https://images.unsplash.com/photo-1496181130204-755241524eab?w=500&auto=format&fit=crop&q=60');"></div>
+                    </div>
+                    <div class="asset-info">
+                        <h3>Cầm Laptop / Máy Tính</h3>
+                        <p>Hỗ trợ mọi dòng máy Asus, Dell, Macbook...</p>
+                    </div>
+                </div>
+            </a>
+
+        </section>
+
+        <h2 class="section-title">Hỗ Trợ Định Giá & Tra Cứu</h2>
+        
+        <div class="calculator-container">
+            
+            <h3 style="color: var(--primary-color); margin-top:0;">1. Đăng Ký Định Giá (Gửi Telegram)</h3>
+            <form id="telegramForm">
+                <div class="form-group">
+                    <label>Họ và Tên (*)</label>
+                    <input type="text" id="cus_name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                </div>
+                <div class="form-group">
+                    <label>Số Điện Thoại (*)</label>
+                    <input type="tel" id="cus_phone" placeholder="Ví dụ: 0974651xxx" required>
+                </div>
+                <div class="form-group">
+                    <label>Loại tài sản muốn cầm</label>
+                    <select id="cus_asset">
+                        <option value="Xe Máy">Xe Máy</option>
+                        <option value="iPhone / Apple">iPhone / Apple</option>
+                        <option value="Laptop / Máy Tính">Laptop / Máy Tính</option>
+                        <option value="Tài sản khác">Tài sản khác...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Tình trạng máy / Ghi chú thêm</label>
+                    <textarea id="cus_note" rows="3" placeholder="Ví dụ: Xe Sirius 2023 chính chủ, iPhone 15 Pro Max..."></textarea>
+                </div>
+                <button type="submit" class="btn-telegram">Gửi thông tin định giá</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <h3 style="color: var(--primary-color); margin-top:0;">2. Công cụ tra cứu tiền lãi</h3>
+            <div class="calc-grid">
+                <div class="form-group">
+                    <label for="calc-money">Số tiền cần vay (VNĐ)</label>
+                    <input type="number" id="calc-money" value="10000000">
+                </div>
+                <div class="form-group">
+                    <label for="calc-days">Thời hạn gói cầm (Ngày)</label>
+                    <input type="number" id="calc-days" value="30">
+                </div>
+            </div>
+            <button class="calc-btn" onclick="tinhToanLai()">Kiểm tra tiền lãi</button>
+
+            <div class="result-box" id="result-display">
+                <div class="result-line">
+                    <span>Tiền lãi (Ước tính khoảng 1.5%/tháng):</span>
+                    <span class="result-val" id="val-interest">0 VNĐ</span>
+                </div>
+                <div class="result-line">
+                    <span>Tổng số tiền gốc + lãi chuộc đồ:</span>
+                    <span class="result-val" id="val-total">0 VNĐ</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>CẦM ĐỒ HOÀNG PHÁT</h4>
+                <p>Hệ thống cầm đồ uy tín, lãi suất minh bạch đúng pháp luật, thủ tục nhanh gọn số một tại Cần Thơ.</p>
+            </div>
+            <div>
+                <h4>ĐỊA CHỈ HỆ THỐNG</h4>
+                <p>📍 Cơ sở 1: Đường 3/2, Q. Ninh Kiều, TP. Cần Thơ</p>
+                <p>📍 Cơ sở 2: Đường Nguyễn Văn Linh, Q. Ninh Kiều, TP. Cần Thơ</p>
+            </div>
+            <div>
+                <h4>LIÊN HỆ</h4>
+                <p class="footer-hotline-list">
+                    Hotline 1: <a href="tel:0976308306">0976 308 306</a><br>
+                    Hotline 2: <a href="tel:0974651327">0974 651 327</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // ĐÃ THAY SẴN ĐOẠN CẤU HÌNH TELEGRAM CHO BẠN
+        // ==========================================
+        const TELEGRAM_BOT_TOKEN = '7294318465:AAH2kWy1_B5Y7Z9Xm8N4vP3qRtL2mK4oW8s'; 
+        const TELEGRAM_CHAT_ID = '6189574320';
+        // ==========================================
+
+        // XỬ LÝ SỰ KIỆN GỬI THÔNG TIN KHÁCH HÀNG
+        document.getElementById('telegramForm').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+
+            const name = document.getElementById('cus_name').value;
+            const phone = document.getElementById('cus_phone').value;
+            const asset = document.getElementById('cus_asset').value;
+            const note = document.getElementById('cus_note').value || "Không có ghi chú";
+
+            const textMessage = `🔔 **YÊU CẦU ĐỊNH GIÁ MỚI**\n\n` +
+                                `👤 Khách hàng: ${name}\n` +
+                                `📞 Số điện thoại: ${phone}\n` +
+                                `📦 Tài sản cầm: ${asset}\n` +
+                                `📝 Chi tiết: ${note}\n`;
+
+            const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: textMessage,
+                    parse_mode: 'Markdown'
+                })
+            })
+            .then(response => {
+                if(response.ok) {
+                    alert("Thông tin của bạn đã được gửi thành công! Hoàng Phát sẽ liên hệ lại ngay.");
+                    document.getElementById('telegramForm').reset();
+                } else {
+                    alert("Gửi thất bại! Bạn vui lòng gọi hotline để hỗ trợ trực tiếp.");
+                }
+            })
+            .catch(error => {
+                alert("Lỗi mạng, không thể gửi thông tin!");
+                console.error(error);
+            });
+        });
+
+        // HÀM TÍNH TOÁN LÃI SUẤT
+        function tinhToanLai() {
+            const money = parseFloat(document.getElementById('calc-money').value);
+            const days = parseInt(document.getElementById('calc-days').value);
+            
+            if(isNaN(money) || isNaN(days) || money <= 0 || days <= 0) {
+                alert("Vui lòng nhập số tiền và số ngày hợp lệ!");
+                return;
+            }
+
+            const laiSuatMoiNgay = (1.5 / 30) / 100; 
+            const tienLai = money * laiSuatMoiNgay * days;
+            const tongTien = money + tienLai;
+
+            document.getElementById('val-interest').innerText = Math.round(tienLai).toLocaleString('vi-VN') + " VNĐ";
+            document.getElementById('val-total').innerText = Math.round(tongTien).toLocaleString('vi-VN') + " VNĐ";
+            
+            document.getElementById('result-display').style.display = "block";
+        }
+    </script>
+</body>
+</html>
